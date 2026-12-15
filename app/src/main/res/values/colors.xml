@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="player_surface_light">#FFEDF5</color>
+    <color name="player_surface_dark">#24151F</color>
+    <color name="player_chrome_light">#FFF5FA</color>
+    <color name="player_chrome_dark">#2C1A26</color>
+    <color name="player_window">@color/player_surface_light</color>
+    <color name="player_system_bar">@color/player_chrome_light</color>
+    <color name="player_accent">#A72855</color>
+    <bool name="player_light_bars">true</bool>
+</resources>

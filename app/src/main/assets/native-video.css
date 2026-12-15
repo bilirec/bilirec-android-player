@@ -1,0 +1,11 @@
+/* The system video surface is below the WebView during compatibility playback. */
+body.nativeVideoSurface,
+body.nativeVideoSurface #appPages,
+body.nativeVideoSurface .appPage,
+body.nativeVideoSurface #onlinePlayer,
+body.nativeVideoSurface #layout,
+body.nativeVideoSurface #player,
+body.nativeVideoSurface #stage {
+  background: transparent !important;
+}
+body.nativeVideoSurface #video { opacity: 0 !important; }

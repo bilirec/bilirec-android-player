@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bilirec Player</string>
+    <style name="FolderPickerLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#A72855</item>
+        <item name="android:colorBackground">@color/player_chrome_light</item>
+    </style>
+    <style name="FolderPickerDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#FFA6C4</item>
+        <item name="android:colorBackground">@color/player_chrome_dark</item>
+    </style>
+    <style name="PlayerTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/player_accent</item>
+        <item name="android:windowBackground">@color/player_window</item>
+        <item name="android:statusBarColor">@color/player_system_bar</item>
+        <item name="android:windowLightStatusBar">@bool/player_light_bars</item>
+        <item name="android:navigationBarColor">@color/player_chrome_dark</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

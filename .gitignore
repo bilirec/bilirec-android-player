@@ -1,0 +1,9 @@
+build/
+release/
+signing/
+node_modules/
+qa/out/
+*.p12
+*.jks
+*.keystore
+password.txt

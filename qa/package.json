@@ -1,0 +1,15 @@
+{
+  "name": "bilirec-player-web-checks",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node player-web-check.cjs && node player-locale-controls-check.cjs && node player-caption-prep-check.cjs && node player-traditional-check.cjs",
+    "test:software": "node verify-software-fallback.cjs ../app/src/main/assets"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

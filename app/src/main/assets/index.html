@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; worker-src blob:; style-src 'self' file: 'unsafe-inline'; font-src https://replay-assets.invalid/fonts/; media-src 'self' file: blob: https: http://127.0.0.1:*; img-src 'self' file: data: https://replay-assets.invalid; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#FFF5FA">
+<title>Bilirec 播放器</title>
+<link rel="stylesheet" href="player.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="first-run-guide.css">
+<link rel="stylesheet" href="translation-settings.css">
+<link rel="stylesheet" href="online.css">
+<link rel="stylesheet" href="fullscreen-levels.css">
+<link rel="stylesheet" href="native-video.css">
+</head>
+<body data-page="local">
+<header class="appbar"><img class="brandmark" src="player-mark.svg" alt="" width="36" height="36"><h1>Bilirec 播放器</h1><button id="themeButton" aria-label="主题设置" title="主题设置">☀</button><button id="filesButton" class="quiet">打开文件</button></header>
+<main id="appPages">
+<section id="localPage" class="appPage" aria-labelledby="localTab">
+<div id="localActions">
+  <button id="exportButton" class="quiet">压制视频</button>
+  <button id="downloadsButton" class="quiet">已下载录像</button>
+  <button id="xmlExportButton" class="quiet" type="button">导出弹幕 XML</button>
+  <div id="localTaskStatus">
+    <button id="taskButton" class="quiet">所有的压制任务及记录总列表</button>
+    <small id="subtitleStatus" class="subtitleStatus" role="status">当前无字幕</small>
+    <button id="retryCaptionsLocal" class="quiet captionRetry" type="button" hidden>重译字幕</button>
+  </div>
+</div>
+
+<div id="layout">
+  <section id="player" aria-label="本地视频播放器">
+    <div id="stage">
+      <video id="video" preload="metadata" playsinline webkit-playsinline></video>
+      <div id="overlay" aria-hidden="true"></div>
+      <div id="readyPoster" hidden><div class="coverCopy"><span class="film" aria-hidden="true"><i></i></span><strong id="readyName"></strong><small id="readyHint">双击播放 · 左右滑动快进快退 · 长按 2×</small></div></div>
+      <div id="poster">
+        <img class="poster-mark" src="player-mark.svg" alt="" width="50" height="50">
+        <div class="posterTitle">打开一段录播</div>
+        <div class="posterHint">可同时选择录像、弹幕和字幕</div>
+        <button id="openStart" class="primary">选择本地文件</button>
+      </div>
+      <div id="videoError" class="stageError" hidden>
+        <p id="videoErrorText" role="status"></p>
+        <button id="retryWebView" class="quiet" type="button" hidden>用 WebView 继续播放</button>
+        <button id="retryOnlineVideo" class="quiet" type="button" hidden>重试播放</button>
+      </div>
+      <div id="flvStatus" class="stageError" hidden><p id="flvLabel" role="status"></p><button id="flvRetry" class="quiet" hidden>重试</button><button id="flvCancel" class="quiet">取消</button></div>
+      <div id="previewSuspended" class="stageError" hidden>
+        <p>已释放预览解码器，供压制任务使用</p>
+        <button id="resumePreview" class="quiet">恢复预览</button>
+      </div>
+      <button id="tapZone" aria-label="显示或隐藏控制栏，双击画面播放或暂停" hidden></button>
+      <button id="fullscreenBack" type="button" aria-label="返回播放器，退出全屏" title="退出全屏" hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <button id="presentationButton" type="button" title="后台听音与小窗播放" hidden>后台 / 小窗</button>
+      <span id="backgroundAudioStatus" role="status" hidden></span>
+      <span id="holdSpeed" hidden>快进 2×</span>
+      <div id="waitEmotes" hidden><span>正在准备弹幕表情</span><button class="quiet" id="skipStageEmotes">先用文字播放</button></div>
+      <div id="captionPrep" hidden><span id="captionPrepStatus" role="status"></span><button id="skipCaptionPrep" type="button" class="quiet">跳过字幕翻译</button></div>
+      <span id="seekFeedback" hidden></span>
+      <div id="fullscreenLevelFeedback" aria-hidden="true" hidden>
+        <div><span id="fullscreenLevelLabel"></span><strong id="fullscreenLevelValue"></strong></div>
+        <span class="fullscreenLevelTrack"><i id="fullscreenLevelFill"></i></span>
+      </div>
+    </div>
+    <div id="transport">
+      <input id="seek" type="range" min="0" max="1000" step="any" value="0" disabled aria-label="视频进度">
+      <div class="transportRow"><button id="play" class="transportBtn" aria-label="播放" disabled><span class="playShape"></span></button>
+        <button id="back5" class="skipBtn" aria-label="后退 5 秒" title="后退 5 秒" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4.9 9.2A8.6 8.6 0 1 0 12 4.4H8.6m3.5-3.1L8.6 4.4l3.5 3.1"/>
+            <text x="12" y="17.1">5</text>
+          </svg>
+        </button>
+        <button id="ahead5" class="skipBtn" aria-label="前进 5 秒" title="前进 5 秒" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path transform="translate(24 0) scale(-1 1)" d="M4.9 9.2A8.6 8.6 0 1 0 12 4.4H8.6m3.5-3.1L8.6 4.4l3.5 3.1"/>
+            <text x="12" y="17.1">5</text>
+          </svg>
+        </button>
+        <span class="clock"><strong id="now">00:00</strong><span class="slash"> / </span><span id="end">00:00</span></span>
+        <div class="grow"></div><button id="speed" title="播放速度" aria-label="播放速度">1×</button><button id="layers">叠层</button><button id="historyToggle" aria-controls="panel" aria-expanded="false" aria-label="展开右侧弹幕区" title="右侧弹幕区"><span aria-hidden="true">弹</span></button><button id="full" class="transportBtn" title="全屏" aria-label="全屏"><i class="expandShape"></i></button>
+      </div>
+    </div>
+  </section>
+  <section id="panel" aria-label="弹幕区">
+    <div id="handle" role="separator" aria-label="上下拖动调整弹幕区高度" tabindex="0"><i></i></div>
+    <div class="panelHeading"><h2>弹幕区</h2><span id="counter">0</span><button id="timelineInfo" aria-label="部分记录超出片长，查看详情" hidden>ⓘ</button><div class="grow"></div><button id="quickSubs" class="quiet">添加字幕</button><button id="playbackFiles" class="quiet">打开文件</button><button id="follow" class="following" aria-controls="history"><i></i><span>跟随中 · 点击浏览全部</span></button><button id="closeHistory" aria-label="收起右侧弹幕区" title="收起右侧弹幕区">×</button></div>
+    <nav id="filters" aria-label="弹幕区筛选">
+      <div class="historyFilterChoices"><button data-type="all" class="on" aria-pressed="true">全部</button><button data-type="chat" aria-pressed="false">弹幕</button><button data-type="sc" aria-pressed="false">SC</button><button data-type="gift" aria-pressed="false">礼物</button><button data-type="guard" aria-pressed="false">上舰</button></div>
+      <button id="historySearchToggle" type="button" aria-label="检索本段互动" aria-expanded="false" aria-controls="historySearch"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></button>
+    </nav>
+    <form id="historySearch" role="search" hidden>
+      <input id="historyQuery" type="search" placeholder="搜正文、译文、用户名或 UID" aria-label="检索本段互动" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="historyQueryClear" class="quiet" hidden>清除</button>
+    </form>
+    <div id="historyArchiveBar" hidden><span id="historyTailCount"></span><button type="button" id="historyArchiveToggle" aria-expanded="false" aria-controls="history">查看片尾后记录</button></div>
+    <div id="emoteStatus" hidden><span id="emoteLabel"></span><button id="emoteAction"></button></div>
+    <div id="history" tabindex="0" aria-label="互动记录">
+      <div id="spacer"><div id="rows"></div></div>
+      <div id="listEmpty"><span class="emptyIcon" aria-hidden="true"><i></i><i></i><i></i></span><strong id="emptyTitle">还没有弹幕记录</strong><span id="emptyHint">打开录播站下载的 JSONL 或 XML 文件</span><button id="emptyAdd">选择弹幕文件</button></div>
+    </div>
+  </section>
+</div>
+</section>
+<section id="onlineTabPage" class="appPage" aria-labelledby="onlineTab" hidden>
+  <div id="onlinePlayer" hidden>
+    <div class="onlinePlaybackBar"><strong id="onlineNow" data-user-content></strong><button type="button" id="exitOnline" class="quiet">退出播放</button></div>
+    <div class="onlinePlaybackInfo">
+      <small id="onlineSubtitleStatus" class="subtitleStatus" role="status">当前无字幕</small>
+      <button id="retryCaptionsOnline" class="quiet captionRetry" type="button" hidden>重译字幕</button>
+      <button type="button" id="onlineBufferSpeed" class="subtitleStatus quiet" title="播放诊断" aria-controls="bufferDetails" aria-expanded="false" hidden>缓冲速度 —</button>
+    </div>
+    <div id="bufferDetails" data-user-content hidden></div>
+    <div id="av1Help" hidden>
+      <span id="av1Advice" role="status">AV1 解码卡顿，可尝试软件解码。</span>
+      <span id="softwareAdvice" role="status" hidden>软件解码等待较久，可以改用 WebView。</span>
+      <button id="slowWebView" type="button" class="quiet" hidden>用 WebView 继续播放</button>
+      <button id="trySoftware" type="button" class="quiet">本次切换到软件解码</button>
+      <button id="dismissDecoder" type="button" class="quiet">忽略</button>
+    </div>
+    <div id="onlinePlaybackFeedback" role="status" hidden><span id="onlinePlaybackNote"></span><button type="button" id="stationSkipEvents" class="quiet" hidden>先播放，弹幕就绪后叠加</button></div>
+  </div>
+  <div id="onlinePage" class="scrollPage"></div>
+</section>
+<section id="settingsPage" class="appPage scrollPage" aria-labelledby="settingsTab" hidden>
+  <div id="settingsContent"></div>
+</section>
+</main>
+<nav id="tabs" aria-label="主导航" role="tablist">
+  <button id="localTab" role="tab" aria-selected="true" aria-controls="localPage"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="14" rx="3"/><path d="m10 8 5 3.5-5 3.5Z"/><path d="M9 21h6"/></svg></span>本地播放与压制</button>
+  <button id="onlineTab" role="tab" aria-selected="false" aria-controls="onlineTabPage"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4m8.4-8.4a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></span>在线播放与站源</button>
+
+  <button id="settingsTab" role="tab" aria-selected="false" aria-controls="settingsPage"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span>支持信息与设置</button>
+</nav>
+<aside id="snack" role="status" hidden></aside>
+<div id="scrim" hidden>
+  <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheetHeading"><h2 id="sheetTitle">录播文件</h2><button id="closeSheet" title="关闭" aria-label="关闭">×</button></div>
+    <div id="fileSheet" hidden>
+      <p>同一文件夹里的录像、弹幕和字幕可以按文件名配对，也可以分别添加。如果系统文件管理器把类型显示为「BIN」，仍可按文件名选择。以 .jsonl 或 .xml 结尾的选「弹幕与互动」，以 .vtt 或 .srt 结尾的选「字幕」。</p>
+      <button id="pickFolder" class="primary" hidden>从文件夹配对导入</button>
+      <div class="fileRow"><button class="filePick" id="pickVideo"><span class="slot" aria-hidden="true">▶</span><span><strong>录像</strong><small id="videoLabel">选择 MP4、FLV、fMP4、TS 等录像</small></span></button></div>
+      <div class="fileRow"><button class="filePick" id="pickEvents"><span class="slot">DM</span><span><strong>弹幕与互动</strong><small id="eventsLabel">选择 JSONL 或 XML</small></span></button><button id="clearEvents" class="remove" hidden>移除</button></div>
+      <div class="fileRow"><button class="filePick" id="pickSubs"><span class="slot">CC</span><span><strong>字幕</strong><small id="subsLabel">选择 VTT 或 SRT</small></span></button><button id="clearSubs" class="remove" hidden>移除</button></div>
+      <div class="sheetActions"><button id="pickBundle" class="quiet" aria-describedby="bundleHint">系统多选文件</button><button id="fileDone" class="primary">完成</button></div>
+      <p id="bundleHint" class="fileHint">打开系统文件管理后，长按同一目录中的第一个文件进入多选模式，再点选其余录像、弹幕或字幕，最后点「打开」。</p>
+      <p id="fileTimeline" hidden></p>
+    </div>
+    <div id="layerSheet" hidden>
+      <p>选择要叠加的内容。字幕出现时，可在画面上直接拖动。</p>
+      <div id="checks"></div>
+      <label class="checkRow settingRow" for="chatLayer"><span>弹幕置顶</span><select id="chatLayer"></select></label>
+      <button id="swapSides" class="checkRow" role="switch" aria-checked="false"><span>对调 SC 和礼物区</span><small id="sideOrder">左侧礼物 · 右侧 SC</small><span class="switch"><b></b></span></button>
+      <div class="sheetButtons"><button id="resetCaption" class="quiet">恢复字幕位置</button></div>
+    </div>
+    <div id="speedSheet" hidden></div>
+    <div id="presentationSheet" hidden>
+      <fieldset id="fullscreenLevelSettings" hidden>
+        <legend>屏幕亮度与媒体音量</legend>
+        <label for="fullscreenBrightness">亮度 <output id="fullscreenBrightnessValue" for="fullscreenBrightness"></output></label>
+        <input id="fullscreenBrightness" type="range" min="1" max="100" step="1">
+        <label for="fullscreenVolume">媒体音量 <output id="fullscreenVolumeValue" for="fullscreenVolume"></output></label>
+        <input id="fullscreenVolume" type="range" min="0" max="15" step="1">
+      </fieldset>
+      <button id="backgroundAudio" class="presentationChoice"><strong>后台听音</strong><small>回到桌面继续听，可从播放通知暂停或返回。</small></button>
+      <div class="presentationChoice decoderChoice">
+        <label for="decoderMode">视频解码方式</label>
+        <select id="decoderMode" aria-describedby="decoderState">
+          <option value="auto">自动</option>
+          <option value="webview">WebView 播放</option>
+          <option value="system">系统解码</option>
+          <option value="software">软件解码</option>
+        </select>
+        <small id="decoderState" role="status"></small>
+      </div>
+      <button id="pictureInPicture" class="presentationChoice"><strong>小窗播放</strong><small id="pipHint">在其他应用上方观看视频和叠层。</small></button>
+      <button id="normalPlayback" class="presentationChoice" hidden><strong>退出后台播放模式</strong><small>回到普通播放，离开应用时暂停。</small></button>
+    </div>
+    <div id="detailSheet" hidden><div id="detailMeta"></div><p id="detailText"></p><div id="detailTools"></div><button id="detailJump" class="primary">播放这一刻</button></div>
+    <div id="exportSheet" hidden></div>
+    <div id="tasksSheet" hidden></div>
+    <div id="themeSheet" hidden></div>
+    <div id="downloadsSheet" hidden><div id="downloadsPage"></div></div>
+  </section>
+  <div id="sheetScrollHint" hidden aria-hidden="true"><span>⌄</span> 向上滑动查看更多</div>
+</div>
+<input class="hiddenInput" type="file" id="bundleInput" multiple>
+<input class="hiddenInput" type="file" id="videoInput" accept="video/*,.mp4,.m4v,.flv,.fmp4,.webm,.mov,.mkv,.3gp,.ts">
+
+<input class="hiddenInput" type="file" id="eventsInput" accept=".jsonl,.xml">
+<input class="hiddenInput" type="file" id="subsInput" accept=".vtt,.srt">
+<div id="guideLayer" hidden>
+  <section id="guideDialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle" aria-describedby="guideProgress">
+    <div class="guideBar"><span id="guideProgress"></span><button type="button" id="guideSkip" class="quiet">跳过</button></div>
+    <div id="guideContent">
+      <h2 id="guideTitle" tabindex="-1"></h2>
+      <dl id="guideTopics"></dl>
+    </div>
+    <div class="guideFoot"><button type="button" id="guidePrev" class="quiet">上一页</button><button type="button" id="guideNext" class="primary">下一页</button></div>
+  </section>
+</div>
+<script src="i18n-catalog.js"></script>
+<script src="i18n.js"></script>
+<script src="traditional-data.js"></script>
+<script src="traditional.js"></script>
+<script src="first-run-guide.js"></script>
+<script src="parsers.js"></script>
+<script src="event-actions.js"></script>
+<script src="emotes.js"></script>
+
+<script src="translation-parts.js"></script>
+<script src="translation.js"></script>
+<script src="translation-settings.js"></script>
+<script src="caption-translation.js"></script>
+<script src="fonts.js"></script>
+<script src="chat-motion.js"></script>
+<script src="overlay.js"></script>
+<script src="fullscreen-levels.js"></script>
+
+<script src="native-video.js"></script>
+<script src="playback-buffer.js"></script>
+<script src="player.js"></script>
+
+<script src="shell.js"></script>
+<script src="save-location.js"></script>
+<script src="online.js"></script>
+<script src="online-download.js"></script>
+
+
+
+
+
+
+
+<script src="danmaku-xml.js"></script>
+</body>
+</html>

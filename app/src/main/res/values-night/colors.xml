@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="player_window">@color/player_surface_dark</color>
+    <color name="player_system_bar">@color/player_chrome_dark</color>
+    <color name="player_accent">#FFA6C4</color>
+    <bool name="player_light_bars">false</bool>
+</resources>

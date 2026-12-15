@@ -1,0 +1,5 @@
+{"type":"meta","room_id":"42","name":"示例直播间","title":"八秒测试图"}
+{"type":"danmaku","ts":0.4,"user":"示例甲","uid":"9007199254740997","text":"文字与标签 [比心]","color":16777215,"mode":1}
+{"type":"super_chat","ts":1.35,"user":"示例乙","uid":"102","message":"A short English sentence for checking word wrapping.","price":30,"time":5}
+{"type":"gift","ts":2.25,"user":"示例丙","uid":"103","gift_name":"示例礼物","gift_count":2,"time":4}
+{"type":"guard","ts":3.75,"user":"示例丁","uid":"104","guard_level":3,"count":1}

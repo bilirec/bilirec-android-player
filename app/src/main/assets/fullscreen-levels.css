@@ -1,0 +1,25 @@
+#fullscreenLevelFeedback {
+  position:absolute; z-index:4; top:44%; transform:translateY(-50%);
+  width:104px; padding:9px 10px; border:1px solid rgba(255,225,183,.38);
+  border-radius:9px; color:#fff5e6; background:rgba(26,19,24,.93);
+  pointer-events:none; font-size:12px; font-variant-numeric:tabular-nums;
+}
+#fullscreenLevelFeedback[data-control="brightness"] { left:12px; left:calc(12px + env(safe-area-inset-left)); }
+#fullscreenLevelFeedback[data-control="volume"] { right:12px; right:calc(12px + env(safe-area-inset-right)); }
+#fullscreenLevelFeedback div { display:flex; justify-content:space-between; align-items:center; }
+#fullscreenLevelFeedback strong { color:#ffe0a9; }
+.fullscreenLevelTrack { height:4px; border-radius:6px; background:#645458; display:block; margin-top:7px; overflow:hidden; }
+.fullscreenLevelTrack i { height:100%; display:block; background:#f1c98a; border-radius:6px; }
+body.light #fullscreenLevelFeedback { background:var(--panel); color:var(--ink); border-color:var(--line); }
+body.light #fullscreenLevelFeedback strong { color:var(--accent); }
+body.light .fullscreenLevelTrack { background:var(--line); }
+body.light .fullscreenLevelTrack i { background:var(--accent-fill); }
+#fullscreenLevelSettings {
+  min-width:0; margin:4px 0 8px; padding:8px 12px 11px; border:1px solid var(--line);
+  border-radius:9px; color:var(--ink);
+}
+#fullscreenLevelSettings legend { padding:0 5px; font-weight:600; }
+#fullscreenLevelSettings label { display:flex; justify-content:space-between; font-size:13px; }
+#fullscreenLevelSettings output { font-variant-numeric:tabular-nums; color:var(--muted); }
+#fullscreenLevelSettings input { display:block; width:100%; margin:3px 0 8px; accent-color:var(--accent); }
+#fullscreenLevelSettings input:last-child { margin-bottom:0; }

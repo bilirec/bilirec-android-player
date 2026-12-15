@@ -1,0 +1,10 @@
+.translationControls { display:flex; flex-wrap:wrap; }
+.translationEndpoint { word-wrap:break-word; }
+.translationEndpoint:empty, .translationStatus:empty { display:none; }
+.translationDraft { margin-top:10px; padding:10px 12px 12px; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+.translationDraft h3 { margin:0 0 10px; font-size:15px; }
+.translationField { display:block; margin-bottom:9px; font-size:13px; color:var(--ink); }
+.translationField .stationInput { display:block; width:100%; margin-top:4px; }
+.translationField textarea { resize:vertical; }
+.translationAdvanced { margin:8px 0; }
+.translationAdvanced summary { margin-bottom:7px; color:var(--accent); cursor:pointer; }

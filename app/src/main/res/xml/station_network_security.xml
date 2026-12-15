@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Loopback playback, LAN stations and explicitly entered numeric IP:port stations support HTTP. -->
+    <base-config cleartextTrafficPermitted="true" />
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">bilirec.org</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- The public station chains to ISRG Root X1, absent on stock Android 7.0. -->
+            <certificates src="@raw/isrg_root_x1" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
