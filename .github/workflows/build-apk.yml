@@ -94,6 +94,7 @@ jobs:
               --ks-pass env:ANDROID_SIGNING_KEYSTORE_PASSWORD \
               --ks-key-alias "$ANDROID_SIGNING_KEY_ALIAS" \
               --key-pass env:ANDROID_SIGNING_KEYSTORE_PASSWORD \
+              --v4-signing-enabled false \
               --out "$out" "$apk"
             "$apksigner" verify --verbose --print-certs "$out"
             rm -f "$apk"
