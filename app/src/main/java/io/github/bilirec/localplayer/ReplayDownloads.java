@@ -36,7 +36,9 @@ final class ReplayDownloads {
     static volatile long started;
     private static final Pattern ID = Pattern.compile("[a-f0-9]{32}");
     private static final Pattern HAN = Pattern.compile("[\u3400-\u9fff]");
-    private static final int SIDECAR_LIMIT = 24 * 1024 * 1024;
+    // Keep in step with OnlineSources.MAX_SIDECAR: anything fetched online
+    // must also be storable and readable after download.
+    private static final int SIDECAR_LIMIT = 32 * 1024 * 1024;
     private final Context context;
     private final WebView web;
     private final OnlineSources station;
