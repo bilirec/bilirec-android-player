@@ -75,7 +75,11 @@ final class ReplayIndexTranslation implements AutoCloseable {
             worker.execute(()->{
                 try {
                     JSONArray input=new JSONArray(raw);
-                    if (input.length()==0 || input.length()>96) throw new JSONException("Line count");
+                    // JS splits text into emote/newline parts with no part cap
+                    // (translation-parts.js plan()); keep this above its worst case
+                    // (~600 parts per post, ~800 per subtitle group). Downstream
+                    // already batches requests at <=12 lines / <=1600 chars.
+                    if (input.length()==0 || input.length()>1024) throw new JSONException("Line count");
                     int total=0;
                     for (int i=0;i<input.length();i++) {
                         Object value=input.get(i);
