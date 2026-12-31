@@ -1,4 +1,4 @@
-# BiliRec Player 1.1
+# BiliRec Player 1.2
 
 BiliRec Player 是一款面向 Android 手机和平板的非官方录播播放器。它为 BiliRec 的网页回放提供一个移动端补充。网页端适合在桌面浏览器里按日查看录播，在手机上则可以用这个播放器直接选片、全屏观看、调整弹幕和字幕，也能把录像下载到本机离线观看。
 
@@ -21,7 +21,7 @@ BiliRec Player 是一款面向 Android 手机和平板的非官方录播播放�
 - **本地回放**。选择「打开文件」，添加视频、互动和字幕。文件在同一目录且名称匹配时，播放器可以尝试自动配对。
 - **试播示例**。源码里的 `qa/assets/clip.mp4` 和 `examples/` 下的示例文件可以用来体验本地回放。
 
-应用支持 Android 7.0（API 24）及以上。ARM 版支持 `arm64-v8a` 和 `armeabi-v7a`，通用版额外支持 `x86` 和 `x86_64`。版本号为 `1.1`，构建号为 `2`，应用包名为 `io.github.bilirec.player`。
+应用支持 Android 7.0（API 24）及以上。ARM 版支持 `arm64-v8a` 和 `armeabi-v7a`，通用版额外支持 `x86` 和 `x86_64`。版本号为 `1.2`，构建号为 `3`，应用包名为 `io.github.bilirec.player`。
 
 ## 构建与开发
 

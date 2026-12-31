@@ -64,7 +64,7 @@ final class DanmakuXml {
                 + "<chatserver>chat.bilibili.com</chatserver>\n<chatid>0</chatid>\n"
                 + "<mission>0</mission>\n<maxlimit>1000</maxlimit>\n<state>0</state>\n"
                 + "<real_name>0</real_name>\n<source>0</source>\n"
-                + "<BililiveRecorder version=\"Bilirec Player 1.1\"/>\n");
+                + "<BililiveRecorder version=\"Bilirec Player 1.2\"/>\n");
         StringBuilder info = new StringBuilder("<BililiveRecorderRecordInfo");
         attribute(info, "roomid", idOrZero(meta, "room_id"));
         attribute(info, "shortid", idOrZero(meta, "short_id"));

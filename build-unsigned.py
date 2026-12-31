@@ -10,7 +10,7 @@ java=P(os.environ['JAVA_HOME'])/'bin'
 main=P('app/src/main')
 local=P('app/asr-libs').is_dir()
 arm='--arm' in sys.argv
-name=('BiliRec-LocalPlayer-2.3.4' if local else 'Bilirec-Player-1.1')+('-ARM' if arm else '')+'-unsigned.apk'
+name=('BiliRec-LocalPlayer-2.3.4' if local else 'Bilirec-Player-1.2')+('-ARM' if arm else '')+'-unsigned.apk'
 out=P('release');out.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory() as tmp:
  t=P(tmp)

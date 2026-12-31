@@ -390,7 +390,7 @@
   }
   function aboutSettings(host) {
     var help = group(host,'关于 Bilirec 播放器');
-    node('p','1.1','',help);
+    node('p','1.2','',help);
     node('p','独立 Android 录播播放器。可回放本地录像或连接 Bilirec 站源，也可将互动和字幕叠加到视频中导出。','',help);
     node('p','感谢 Bilirec 的作者 Eric Lam（GitHub @eric2788）和所有贡献者。','',help);
     node('p','录像和互动内容由各录播站提供。请遵守录播站的访问和转载规则，取得相应授权后再分享压制成片。','',help);
