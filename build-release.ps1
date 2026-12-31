@@ -36,7 +36,7 @@ $source = Join-Path $PSScriptRoot 'app/src/main'
 $manifest = [xml](Get-Content -LiteralPath "$source/AndroidManifest.xml" -Raw -Encoding UTF8)
 $version = $manifest.DocumentElement.GetAttribute('versionName', 'http://schemas.android.com/apk/res/android')
 $code = $manifest.DocumentElement.GetAttribute('versionCode', 'http://schemas.android.com/apk/res/android')
-if ($version -ne '1.1' -or $code -ne '2') { throw 'This release stream uses versionName 1.1 and versionCode 2.' }
+if ($version -ne '1.2' -or $code -ne '3') { throw 'This release stream uses versionName 1.2 and versionCode 3.' }
 $buildRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'build'))
 $stageId = [Guid]::NewGuid().ToString('N')
 $stage = Join-Path $buildRoot $stageId
